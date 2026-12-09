@@ -8,6 +8,8 @@ step, and a budget-preserving structural reallocation that aligns attention
 masks into shared-support execution groups. Both act on top of any existing
 pruning result (LPViT, BLAST, IHP, ...) without changing the pruning budget.
 
+![Compression behavior and module-wise structural sensitivity](./pic/fig1.png)
+
 ## Highlights
 
 - **Marginal-damage-balanced budget allocation** — compare attention tiles and
@@ -92,6 +94,8 @@ DGC-ViT/
 │   └── run_innovations.py  # apply operators to a checkpoint and evaluate
 ├── docs/
 │   └── innovations.md      # formulations and design notes
+├── pic/
+│   └── fig1.png            # compression behavior and module-wise sensitivity
 ├── requirements.txt
 └── README.md
 ```
