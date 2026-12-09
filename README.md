@@ -10,16 +10,15 @@ pruning result (LPViT, BLAST, IHP, ...) without changing the pruning budget.
 
 ## Highlights
 
+- **Marginal-damage-balanced budget allocation** — compare attention tiles and
+  coupled MLP neurons through cost-normalized block-output perturbations, and
+  establish a reference allocation of the shared sparsity budget.
 - **Connection reconstruction & neuron compensation** — refit the retained
   attention connections and fold the removed-neuron contribution into the MLP
   bias, leaving the mask and parameter count unchanged.
-- **Budget-preserving reallocation for input-block reuse** — replace `d` removed
-  tiles with `d` teacher tiles so that minority attention supports become
-  shared supports; the tile count and per-column survival are preserved.
-- **Training-free** — operators only need a small calibration set and a single
-  forward pass; no extra parameters or inference layers are introduced.
-- **Pluggable** — works with any `state_dict` whose attention/MLP modules keep
-  the standard DeiT naming.
+- **Budget-preserving reallocation for input-block reuse** — exchange removed
+  and retained units at matched parameter cost, aligning minority attention
+  supports into shared-support execution groups.
 
 ## Contents
 
