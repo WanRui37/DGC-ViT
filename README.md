@@ -25,9 +25,7 @@ pruning result (LPViT, BLAST, IHP, ...) without changing the pruning budget.
 
 - [Installation](#installation)
 - [Quick start](#quick-start)
-- [Operators](#operators)
 - [Project structure](#project-structure)
-- [Citation](#citation)
 - [Acknowledgements](#acknowledgements)
 
 ## Installation
@@ -82,16 +80,7 @@ reallocate_all(student, teacher, calib_batches, blocksize=(32, 32), tol=1.05)
 reconstruct_all(student, teacher, calib_batches, blocksize=(32, 32), lam_a=1e-2, lam_m=1e-2)
 ```
 
-## Operators
-
-| Function | Innovation | Input | Output | Budget |
-| --- | --- | --- | --- | --- |
-| `reconstruct_all` | 2 | pruned ckpt + teacher | refitted weights / bias | unchanged |
-| `compensate_removed_units` | 2 | pruned ckpt | folded bias | unchanged |
-| `reallocate_all` | 3 | pruned ckpt + teacher | reuse-aligned mask + metrics | tile count unchanged |
-| `reallocate_all_damage` | 3 | pruned ckpt + teacher | damage-greedy aligned mask | tile count unchanged |
-
-See [docs/innovations.md](docs/innovations.md) for the formulation.
+See [docs/innovations.md](docs/innovations.md) for the formulation and design notes.
 
 ## Project structure
 
@@ -106,17 +95,6 @@ DGC-ViT/
 │   └── innovations.md      # formulations and design notes
 ├── requirements.txt
 └── README.md
-```
-
-## Citation
-
-```bibtex
-@article{wan2026dgcvit,
-  title   = {DGC-ViT: Dual-Granularity Compression for Vision Transformers},
-  author  = {Wan, Rui and Wang, Dong},
-  journal = {The Visual Computer},
-  year    = {2026}
-}
 ```
 
 ## Acknowledgements
